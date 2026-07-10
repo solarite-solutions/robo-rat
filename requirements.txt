@@ -1,0 +1,4 @@
+pip install playwright pytest pytest-playwright
+pip install Appium-Python-Client
+pip install pyautogui pillow opencv-python
+playwright install
