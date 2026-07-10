@@ -1,0 +1,40 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;\f1\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\csgray\c0;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf2 \CocoaLigature0 \
+\
+open -a"djay Pro"\
+\
+cliclick w:3777\
+cliclick 
+\f1\fs24 \cf0 \expnd0\expndtw0\kerning0
+\CocoaLigature1 c:794,590
+\f0\fs22 \cf2 \kerning1\expnd0\expndtw0 \CocoaLigature0 \
+cliclick c:157,461\
+\
+\
+\
+cliclick dd:84,465 w:300 dm:180,448 w:100 dm:240,440 w:100 dm:286,430 w:500 du:286,430 w:1000 c:597,418 w:200 kd:cmd t:a ku:cmd w:200 rc:597,418 w:200 c:669,446 w:20000\
+\
+cliclick rc:291,430\
+cliclick m:402,550\
+cliclick w:500\
+cliclick c:532,546\
+cliclick w:90000\
+\
+cliclick c:163,506\
+osascript -e 'quit app "djay Pro"'\
+\
+\
+rsync -av --exclude='$RECYCLE.BIN' --exclude='System Volume Information' --exclude='.*' \\\
+  "/Volumes/djs_stick/" ~/Desktop/proc/ \\\
+  && [ "$(ls -A ~/Desktop/proc)" ] \\\
+  && find /Volumes/djs_stick -mindepth 1 -delete \\\
+  && ( cd ~/Desktop/proc && zip -0 -r "One Library.zip" Contents PIONEER -x "*.DS_Store" && find . -mindepth 1 ! -name "One Library.zip" -exec rm -rf \{\} + ) \\\
+  && echo "All done"\
+\
+}
